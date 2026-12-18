@@ -1,20 +1,48 @@
 import { NextRequest, NextResponse } from "next/server";
-import OpenAI from "openai";
+import {
+  describeError,
+  getAiProviders,
+  NO_PROVIDER_ERROR,
+  type AiProvider,
+} from "@/lib/ai-provider";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
+
+async function transcribeWithProvider(
+  provider: AiProvider,
+  buffer: Buffer,
+  fileName: string,
+  mimeType: string
+): Promise<{ transcript: string; model: string }> {
+  let lastError: unknown = null;
+  for (const model of provider.transcribeModels) {
+    try {
+      // Fresh in-memory File view for each attempt — still never written to disk
+      const uploadable = new File([new Uint8Array(buffer)], fileName, { type: mimeType });
+      const result = await provider.client.audio.transcriptions.create({
+        file: uploadable,
+        model,
+        ...(provider.name === "groq" ? { response_format: "json" as const } : {}),
+      });
+      return { transcript: result.text?.trim() || "", model };
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError instanceof Error
+    ? lastError
+    : new Error(`${provider.name} transcription failed.`);
+}
 
 export async function POST(req: NextRequest) {
   let audioBuffer: Buffer | null = null;
   let byteSize = 0;
 
   try {
-    const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: "OPENAI_API_KEY is not configured on the server." },
-        { status: 500 }
-      );
+    const providers = getAiProviders();
+    if (providers.length === 0) {
+      return NextResponse.json({ error: NO_PROVIDER_ERROR }, { status: 500 });
     }
 
     const formData = await req.formData();
@@ -28,10 +56,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (file.size === 0) {
-      return NextResponse.json(
-        { error: "Uploaded audio file is empty." },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Uploaded audio file is empty." }, { status: 400 });
     }
 
     // Strict ephemeral in-memory processing — never written to disk or storage
@@ -39,38 +64,33 @@ export async function POST(req: NextRequest) {
     audioBuffer = Buffer.from(arrayBuffer);
     byteSize = audioBuffer.byteLength;
 
-    const openai = new OpenAI({ apiKey });
     const fileName = file.name || "meeting-audio.webm";
     const mimeType = file.type || "audio/webm";
 
-    // Build an in-memory File for OpenAI SDK
-    const uploadable = new File([new Uint8Array(audioBuffer)], fileName, { type: mimeType });
-
     let transcriptText = "";
-    let modelUsed = "gpt-4o-mini-transcribe";
+    let modelUsed = "";
+    let providerUsed = "";
+    const errors: string[] = [];
 
-    try {
-      const result = await openai.audio.transcriptions.create({
-        file: uploadable,
-        model: "gpt-4o-mini-transcribe",
-      });
-      transcriptText = result.text?.trim() || "";
-    } catch {
-      // Automatic fallback to whisper-1
-      modelUsed = "whisper-1";
-      const fallbackFile = new File([new Uint8Array(audioBuffer)], fileName, { type: mimeType });
-      const fallback = await openai.audio.transcriptions.create({
-        file: fallbackFile,
-        model: "whisper-1",
-      });
-      transcriptText = fallback.text?.trim() || "";
+    for (const provider of providers) {
+      try {
+        const out = await transcribeWithProvider(provider, audioBuffer, fileName, mimeType);
+        transcriptText = out.transcript;
+        modelUsed = out.model;
+        providerUsed = provider.name;
+        break;
+      } catch (err) {
+        errors.push(`${provider.name}: ${describeError(err)}`);
+      }
+    }
+
+    if (!providerUsed) {
+      throw new Error(`Audio transcription failed (${errors.join(" | ")}).`);
     }
 
     // Immediately zero out and discard audio buffer in memory
-    if (audioBuffer) {
-      audioBuffer.fill(0);
-      audioBuffer = null;
-    }
+    audioBuffer.fill(0);
+    audioBuffer = null;
     const audioDeletedAt = new Date().toISOString();
 
     return NextResponse.json({
@@ -78,6 +98,7 @@ export async function POST(req: NextRequest) {
       audioDeletedAt,
       byteSize,
       modelUsed,
+      providerUsed,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Audio transcription failed.";

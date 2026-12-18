@@ -308,7 +308,7 @@ export function ActiveMeetingClient({
     codeOverride?: string;
   }) {
     setError(null);
-    setProcessingLabel("Extracting honest structured notes via OpenAI (gpt-4o-mini)...");
+    setProcessingLabel("Extracting honest structured notes with AI...");
     try {
       const res = await fetch("/api/generate-note", {
         method: "POST",
@@ -346,7 +346,7 @@ export function ActiveMeetingClient({
 
   async function runPipelineFromAudio(file: File) {
     setError(null);
-    setProcessingLabel("Transcribing audio in memory via OpenAI & wiping buffer...");
+    setProcessingLabel("Transcribing audio in memory with AI & wiping buffer...");
     try {
       const fd = new FormData();
       fd.append("audio", file);
@@ -643,7 +643,7 @@ export function ActiveMeetingClient({
           {activeTab === "sample" && (
             <div>
               <p className="text-sm text-slate-600">
-                Test the real OpenAI structured extraction pipeline across three completely
+                Test the real AI structured extraction pipeline across three completely
                 different subjects—preserving exact numbers, stated-only owners/deadlines, and{" "}
                 <code className="rounded bg-amber-50 px-1.5 py-0.5 text-xs text-amber-800">
                   [Unclear — needs host check]

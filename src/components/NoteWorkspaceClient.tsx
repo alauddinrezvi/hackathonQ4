@@ -100,6 +100,15 @@ export function NoteWorkspaceClient({
 
   async function ensureShareRecord(): Promise<MeetingShare> {
     if (share) return share;
+    const { data: existing } = await supabase
+      .from("meeting_shares")
+      .select("*")
+      .eq("meeting_id", meeting.id)
+      .maybeSingle();
+    if (existing) {
+      setShare(existing as MeetingShare);
+      return existing as MeetingShare;
+    }
     const token = generateShareToken();
     const { data, error } = await supabase
       .from("meeting_shares")
@@ -115,6 +124,15 @@ export function NoteWorkspaceClient({
     if (!error && data) {
       setShare(data as MeetingShare);
       return data as MeetingShare;
+    }
+    const { data: retry } = await supabase
+      .from("meeting_shares")
+      .select("*")
+      .eq("meeting_id", meeting.id)
+      .maybeSingle();
+    if (retry) {
+      setShare(retry as MeetingShare);
+      return retry as MeetingShare;
     }
     const fallback: MeetingShare = {
       meeting_id: meeting.id,
