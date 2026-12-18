@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Q4 Product Sprint Review — Zoom Note Taker</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#dae2fd",
+            "on-secondary-container": "#00714e",
+            "on-tertiary-container": "#ffd2b1",
+            "on-primary-fixed-variant": "#3323cc",
+            "secondary": "#006c4a",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#2f1500",
+            "inverse-surface": "#283044",
+            "on-primary": "#ffffff",
+            "surface-variant": "#dae2fd",
+            "on-primary-fixed": "#0f0069",
+            "on-background": "#131b2e",
+            "secondary-fixed": "#85f8c4",
+            "on-surface-variant": "#464555",
+            "secondary-container": "#82f5c1",
+            "on-surface": "#131b2e",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#68dba9",
+            "tertiary-container": "#934e00",
+            "on-secondary-fixed": "#002114",
+            "surface-container-high": "#e2e7ff",
+            "background": "#faf8ff",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "primary-container": "#4f46e5",
+            "tertiary-fixed-dim": "#ffb77d",
+            "outline-variant": "#c7c4d8",
+            "on-primary-container": "#dad7ff",
+            "outline": "#777587",
+            "surface-tint": "#4d44e3",
+            "tertiary": "#703a00",
+            "inverse-on-surface": "#eef0ff",
+            "surface-dim": "#d2d9f4",
+            "error-container": "#ffdad6",
+            "surface-container": "#eaedff",
+            "surface-bright": "#faf8ff",
+            "on-error": "#ffffff",
+            "inverse-primary": "#c3c0ff",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface-container-low": "#f2f3ff",
+            "on-secondary-fixed-variant": "#005137",
+            "on-tertiary": "#ffffff",
+            "primary": "#3525cd",
+            "primary-fixed": "#e2dfff",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#ffdcc3",
+            "surface": "#faf8ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "title-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    [contenteditable="true"]:focus {
+      outline: none;
+      background-color: #f2f3ff;
+      border-radius: 0.25rem;
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .print-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- 1. Top Workspace Bar -->
+<header class="sticky top-0 z-30 bg-surface-container-lowest/95 backdrop-blur-sm border-b border-outline-variant no-print">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-3">
+<!-- Left side -->
+<div class="flex flex-wrap items-center gap-3">
+<a class="inline-flex items-center gap-1.5 text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-colors pr-2 border-r border-outline-variant" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Dashboard</span>
+</a>
+<div class="group relative flex items-center gap-1.5">
+<h1 class="text-title-lg font-title-lg text-on-surface px-1.5 py-0.5 rounded hover:bg-surface-container-low transition-colors cursor-text" contenteditable="true" spellcheck="false">Q4 Product Sprint Review</h1>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">edit</span>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-label-md font-label-md text-on-surface-variant">
+          Product &amp; Engineering
+        </span>
+<!-- Interactive Draft / Shared Toggle -->
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 border border-secondary/30 text-secondary text-label-md font-label-md hover:bg-secondary-container/60 transition-colors cursor-pointer" id="statusToggleBtn" onclick="toggleStatus()" title="Click to toggle Draft / Shared" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary" id="statusDot"></span>
+<span id="statusLabel">Shared</span>
+</button>
+</div>
+<!-- Right action toolbar -->
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors active:scale-[0.98]" onclick="copyMarkdown(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span class="hidden sm:inline">Copy Markdown</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors active:scale-[0.98]" onclick="downloadMarkdown()" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span class="hidden sm:inline">Download .md</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors active:scale-[0.98]" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span class="hidden sm:inline">Print / PDF</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors shadow-sm active:scale-[0.98]" onclick="triggerShareToast()" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 w-full max-w-[900px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+<!-- 2. Verified Ephemeral Audio Banner -->
+<div class="flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-secondary-container/25 border border-secondary/25 text-secondary">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<p class="text-body-md font-body-md font-medium">Audio deleted at 2:14 PM — kept only long enough to draft the note</p>
+</div>
+<span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-surface-container-lowest/80 border border-secondary/20 text-label-sm font-label-sm text-secondary shrink-0">
+        Zero-Retention Verified
+      </span>
+</div>
+<!-- 3. Main Structured Note Card -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 sm:p-8 space-y-8 print-card">
+<!-- Section: Purpose & Short Summary -->
+<section class="space-y-2.5">
+<div class="flex items-center justify-between">
+<h2 class="text-title-md font-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">summarize</span>
+            Purpose &amp; Short Summary
+          </h2>
+<span class="text-label-sm font-label-sm text-outline inline-flex items-center gap-1 no-print">
+<span class="material-symbols-outlined text-[14px]">edit_note</span>
+            Click text to edit
+          </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed p-2 -mx-2 rounded-lg hover:bg-surface-container-low/60 transition-colors" contenteditable="true">
+          Aligned engineering and product leads on Q4 checkout performance targets, edge-worker authentication migration, and January release readiness. The team finalized sprint capacity for latency reduction and flagged two dependency risks requiring follow-up before code freeze.
+        </p>
+</section>
+<hr class="border-outline-variant/60"/>
+<!-- Section: Main Points -->
+<section class="space-y-3">
+<h2 class="text-title-md font-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">format_list_bulleted</span>
+          Main Points
+        </h2>
+<ul class="space-y-2 list-disc pl-5 text-body-md font-body-md text-on-surface-variant" id="mainPointsList">
+<li class="pl-1 py-0.5 rounded hover:bg-surface-container-low/60 transition-colors" contenteditable="true">
+            Checkout API p95 latency spiked to 180ms during peak load testing; database connection pooling and query indexing identified as primary bottlenecks.
+          </li>
+<li class="pl-1 py-0.5 rounded hover:bg-surface-container-low/60 transition-colors" contenteditable="true">
+            Design system v2.4 tokens are 100% rolled out across the web dashboard, reducing CSS bundle size by 18%.
+          </li>
+<li class="pl-1 py-0.5 rounded hover:bg-surface-container-low/60 transition-colors" contenteditable="true">
+            Mobile Safari WebRTC audio capture edge case was reproduced and isolated to iOS 17.4 background tab throttling.
+          </li>
+</ul>
+<button class="inline-flex items-center gap-1.5 text-label-lg font-label-lg text-primary hover:text-primary-container px-2 py-1 -ml-2 rounded-lg hover:bg-primary-fixed/40 transition-colors no-print" onclick="addMainPoint()" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add point</span>
+</button>
+</section>
+<hr class="border-outline-variant/60"/>
+<!-- Section: Decisions -->
+<section class="space-y-3">
+<h2 class="text-title-md font-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">gavel</span>
+          Decisions
+        </h2>
+<div class="grid grid-cols-1 gap-3">
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5">check_circle</span>
+<p class="text-body-md font-body-md text-on-surface font-medium flex-1 rounded px-1 -mx-1" contenteditable="true">
+              Reduce checkout p95 latency from 180ms to 95ms before Jan 15 release — 14 story points allocated
+            </p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5">check_circle</span>
+<p class="text-body-md font-body-md text-on-surface font-medium flex-1 rounded px-1 -mx-1" contenteditable="true">
+              Migrate authentication token refresh to edge workers by Jan 22 — 8 story points allocated, zero-downtime rollout
+            </p>
+</div>
+</div>
+</section>
+<hr class="border-outline-variant/60"/>
+<!-- Section: Open Questions -->
+<section class="space-y-3">
+<h2 class="text-title-md font-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">help_outline</span>
+          Open Questions
+        </h2>
+<ul class="space-y-2 list-disc pl-5 text-body-md font-body-md text-on-surface-variant">
+<li class="pl-1 py-0.5 rounded hover:bg-surface-container-low/60 transition-colors" contenteditable="true">
+            Will the billing webhook retry policy require a separate customer notification banner if Stripe latency exceeds 5s?
+          </li>
+<li class="pl-1 py-0.5 rounded hover:bg-surface-container-low/60 transition-colors" contenteditable="true">
+            Do we need legal sign-off on the updated EU data residency clause before enabling the Frankfurt edge region?
+          </li>
+</ul>
+</section>
+<hr class="border-outline-variant/60"/>
+<!-- Section: Action Items -->
+<section class="space-y-3">
+<h2 class="text-title-md font-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">task_alt</span>
+          Action Items
+        </h2>
+<div class="overflow-x-auto border border-outline-variant rounded-lg">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-label-md font-label-md text-on-surface-variant">
+<th class="py-2.5 px-3 w-10 text-center">Done</th>
+<th class="py-2.5 px-3">Task</th>
+<th class="py-2.5 px-3 w-40">Owner</th>
+<th class="py-2.5 px-3 w-36">Deadline</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-md font-body-md" id="actionItemsBody">
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3 text-center">
+<input class="w-4 h-4 rounded border-outline-variant text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3 text-on-surface" contenteditable="true">Profile checkout SQL queries and deploy composite index on order_events</td>
+<td class="py-3 px-3 text-on-surface font-medium" contenteditable="true">Sarah Chen</td>
+<td class="py-3 px-3 text-on-surface-variant" contenteditable="true">Jan 12</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3 text-center">
+<input class="w-4 h-4 rounded border-outline-variant text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3 text-on-surface" contenteditable="true">Draft edge-worker auth rollout runbook and canary metrics</td>
+<td class="py-3 px-3 text-on-surface font-medium" contenteditable="true">Marcus Vance</td>
+<td class="py-3 px-3 text-on-surface-variant" contenteditable="true">Jan 18</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3 text-center">
+<input class="w-4 h-4 rounded border-outline-variant text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3 text-on-surface" contenteditable="true">Confirm EU data residency sign-off with compliance team</td>
+<td class="py-3 px-3 text-outline italic" contenteditable="true">Unassigned</td>
+<td class="py-3 px-3 text-outline italic" contenteditable="true">No deadline stated</td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="inline-flex items-center gap-1.5 text-label-lg font-label-lg text-primary hover:text-primary-container px-2 py-1 -ml-2 rounded-lg hover:bg-primary-fixed/40 transition-colors no-print" onclick="addActionItem()" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add action item</span>
+</button>
+</section>
+<hr class="border-outline-variant/60"/>
+<!-- Section: Unclear Moments -->
+<section class="space-y-3">
+<h2 class="text-title-md font-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">warning_amber</span>
+          Unclear Moments
+        </h2>
+<div class="p-4 rounded-lg bg-tertiary-fixed/45 border border-tertiary-fixed-dim space-y-2.5" id="unclearCard">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-md font-label-md">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+              [Unclear — needs host check]
+            </span>
+<div class="flex items-center gap-2 no-print">
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-md font-label-md text-on-surface hover:bg-surface-container-low transition-colors" onclick="resolveUnclear(this)" type="button">
+<span class="material-symbols-outlined text-[15px] text-secondary">check</span>
+<span>Mark Resolved</span>
+</button>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-tertiary-fixed leading-relaxed rounded px-1 -mx-1" contenteditable="true">
+            At 18:42, two speakers overlapped while discussing whether the legacy v1 webhook endpoint will be deprecated on Feb 1 or Feb 15. Please confirm the exact deprecation date.
+          </p>
+</div>
+</section>
+</article>
+<!-- 4. Bottom Collapsed-by-Default Accordion Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden no-print">
+<div class="px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-200" id="transcriptChevron">expand_more</span>
+<h3 class="text-title-md font-title-md text-on-surface">Full Transcript (Hidden by default)</h3>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-lg font-label-lg text-on-surface hover:bg-surface-container-low transition-colors" id="transcriptToggleBtn" onclick="toggleTranscript()" type="button">
+<span>Show Full Transcript</span>
+</button>
+</div>
+<div class="hidden border-t border-outline-variant px-6 py-5 bg-surface-container-low/40 space-y-4" id="transcriptBody">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface">Sarah Chen</span>
+<span class="text-label-sm font-label-sm text-outline">00:04:12</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+            Looking at the checkout telemetry from Tuesday's load test, p95 latency hit 180ms. If we allocate 14 story points this sprint, we can get it under 95ms before the January 15 release.
+          </p>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface">Marcus Vance</span>
+<span class="text-label-sm font-label-sm text-outline">00:09:45</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+            Agreed. For the authentication token refresh, moving it to edge workers takes 8 story points and we can target January 22 with zero-downtime rollout.
+          </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Shared Footer -->
+<footer class="bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-auto no-print">
+<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">
+        © 2025 Zoom Note Taker. End-to-end encrypted &amp; SOC 2 Type II compliant.
+      </p>
+<nav class="flex flex-wrap items-center gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Privacy Policy</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Security</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Terms of Service</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Contact</a>
+</nav>
+</div>
+</footer>
+<!-- Subtle Toast Notification -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-lg bg-on-surface text-surface text-label-lg font-label-lg shadow-lg" id="toast">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">check_circle</span>
+<span id="toastMessage">Copied to clipboard</span>
+</div>
+<script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function toggleStatus() {
+      const btn = document.getElementById('statusToggleBtn');
+      const dot = document.getElementById('statusDot');
+      const label = document.getElementById('statusLabel');
+      const isShared = label.textContent === 'Shared';
+      if (isShared) {
+        label.textContent = 'Draft';
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant text-label-md font-label-md hover:bg-surface-container transition-colors cursor-pointer';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-outline';
+      } else {
+        label.textContent = 'Shared';
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 border border-secondary/30 text-secondary text-label-md font-label-md hover:bg-secondary-container/60 transition-colors cursor-pointer';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-secondary';
+      }
+    }
+
+    function copyMarkdown(btn) {
+      showToast('Markdown copied to clipboard');
+    }
+
+    function downloadMarkdown() {
+      showToast('Downloading Q4-Product-Sprint-Review.md');
+    }
+
+    function triggerShareToast() {
+      showToast('Share link copied — collaborators notified');
+    }
+
+    function addMainPoint() {
+      const list = document.getElementById('mainPointsList');
+      const li = document.createElement('li');
+      li.contentEditable = 'true';
+      li.className = 'pl-1 py-0.5 rounded hover:bg-surface-container-low/60 transition-colors';
+      li.textContent = 'New meeting point...';
+      list.appendChild(li);
+      li.focus();
+    }
+
+    function addActionItem() {
+      const tbody = document.getElementById('actionItemsBody');
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-surface-container-low/40 transition-colors';
+      tr.innerHTML = `
+        <td class="py-3 px-3 text-center">
+          <input type="checkbox" class="w-4 h-4 rounded border-outline-variant text-primary-container focus:ring-primary-container cursor-pointer">
+        </td>
+        <td contenteditable="true" class="py-3 px-3 text-on-surface">New action item...</td>
+        <td contenteditable="true" class="py-3 px-3 text-outline italic">Unassigned</td>
+        <td contenteditable="true" class="py-3 px-3 text-outline italic">No deadline stated</td>
+      `;
+      tbody.appendChild(tr);
+      tr.querySelector('td[contenteditable="true"]').focus();
+    }
+
+    function resolveUnclear(btn) {
+      const card = document.getElementById('unclearCard');
+      card.classList.remove('bg-tertiary-fixed/45', 'border-tertiary-fixed-dim');
+      card.classList.add('bg-secondary-container/20', 'border-secondary/25');
+      btn.innerHTML = '<span class="material-symbols-outlined text-[15px] text-secondary">check_circle</span><span>Resolved</span>';
+      btn.disabled = true;
+      showToast('Unclear moment marked as resolved');
+    }
+
+    function toggleTranscript() {
+      const body = document.getElementById('transcriptBody');
+      const btn = document.getElementById('transcriptToggleBtn');
+      const chevron = document.getElementById('transcriptChevron');
+      const isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        btn.querySelector('span').textContent = 'Hide Full Transcript';
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        body.classList.add('hidden');
+        btn.querySelector('span').textContent = 'Show Full Transcript';
+        chevron.style.transform = 'rotate(0deg)';
+      }
+    }
+  </script>
+</body></html>

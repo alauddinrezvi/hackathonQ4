@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Host Dashboard — Zoom Note Taker</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#dae2fd",
+            "on-secondary-fixed-variant": "#005137",
+            "primary-fixed-dim": "#c3c0ff",
+            "secondary-fixed-dim": "#68dba9",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "primary-container": "#4f46e5",
+            "secondary": "#006c4a",
+            "secondary-fixed": "#85f8c4",
+            "surface-dim": "#d2d9f4",
+            "error-container": "#ffdad6",
+            "primary": "#3525cd",
+            "surface-container-high": "#e2e7ff",
+            "on-tertiary-container": "#ffd2b1",
+            "on-background": "#131b2e",
+            "on-primary-container": "#dad7ff",
+            "secondary-container": "#82f5c1",
+            "outline": "#777587",
+            "on-surface": "#131b2e",
+            "outline-variant": "#c7c4d8",
+            "primary-fixed": "#e2dfff",
+            "on-secondary-container": "#00714e",
+            "tertiary-fixed-dim": "#ffb77d",
+            "surface-container-low": "#f2f3ff",
+            "on-tertiary": "#ffffff",
+            "surface": "#faf8ff",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#002114",
+            "error": "#ba1a1a",
+            "surface-variant": "#dae2fd",
+            "on-primary-fixed": "#0f0069",
+            "inverse-surface": "#283044",
+            "tertiary": "#703a00",
+            "surface-container": "#eaedff",
+            "surface-tint": "#4d44e3",
+            "inverse-on-surface": "#eef0ff",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "inverse-primary": "#c3c0ff",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#2f1500",
+            "background": "#faf8ff",
+            "tertiary-container": "#934e00",
+            "tertiary-fixed": "#ffdcc3",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#464555",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest border-b border-outline-variant w-full sticky top-0 z-30">
+<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</div>
+<span class="text-title-lg font-title-lg text-on-surface tracking-tight">Zoom Note Taker</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">demo@zoomnotetaker.app</span>
+</div>
+<button class="px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors active:scale-[0.98]" type="button">
+          Sign Out
+        </button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all duration-150 active:scale-[0.98] shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ New Meeting</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8 space-y-6">
+<!-- Quick Join Bar Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Join or Capture Any Zoom Meeting</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Paste a Zoom invite link or 11-digit Meeting ID to dispatch your encrypted AI note taker.</p>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 border border-secondary/20 text-on-secondary-container self-start md:self-auto">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span class="font-label-sm text-label-sm">End-to-End Encrypted</span>
+</div>
+</div>
+<form class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3" id="quick-join-form">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">videocam</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" id="zoom-link-input" placeholder="https://zoom.us/j/842-9104-3318 or Meeting ID" type="text"/>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all duration-150 active:scale-[0.98] shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+<span>Join as Note Taker</span>
+</button>
+<button class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-150 active:scale-[0.98]" id="simulate-fail-btn" type="button">
+<span>Simulate Failed Join</span>
+</button>
+</div>
+</form>
+<!-- Dynamic Status Feedback Banner -->
+<div class="hidden mt-4 px-4 py-3 rounded-lg border font-body-sm text-body-sm flex items-center justify-between gap-3" id="join-status-banner">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]" id="join-status-icon"></span>
+<span id="join-status-text"></span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" id="dismiss-status-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</section>
+<!-- Two-Column Main Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Column 1: Upcoming Zoom Calendar Events -->
+<section class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">calendar_month</span>
+<h2 class="font-title-md text-title-md text-on-surface">Upcoming Zoom Calendar Events</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">3 Today/Week</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Event 1 -->
+<div class="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-3">
+<div class="space-y-1.5 min-w-0">
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Q1 Design Systems Sync — Today, 4:00 PM</h3>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[13px]">tag</span>
+                  Zoom ID: 842 9104 3318
+                </span>
+</div>
+</div>
+<button class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all active:scale-[0.98]" type="button">
+<span>Join</span>
+</button>
+</div>
+<!-- Event 2 -->
+<div class="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-3">
+<div class="space-y-1.5 min-w-0">
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Enterprise Renewal Check-in — Tomorrow, 10:30 AM</h3>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[13px]">tag</span>
+                  Zoom ID: 915 4420 8871
+                </span>
+</div>
+</div>
+<button class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all active:scale-[0.98]" type="button">
+<span>Join</span>
+</button>
+</div>
+<!-- Event 3 -->
+<div class="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-3">
+<div class="space-y-1.5 min-w-0">
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Weekly Ops Standup — Thu, 9:00 AM</h3>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[13px]">tag</span>
+                  Zoom ID: 703 1189 5542
+                </span>
+</div>
+</div>
+<button class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all active:scale-[0.98]" type="button">
+<span>Join</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Column 2: Recent Meetings -->
+<section class="lg:col-span-7 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">description</span>
+<h2 class="font-title-md text-title-md text-on-surface">Recent Meetings</h2>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Showing 3 recent workspaces</span>
+</div>
+<div class="space-y-3">
+<!-- Meeting Card 1 -->
+<a class="group block bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:border-primary-container transition-all" href="#workspace-1">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+<div class="space-y-2">
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary-container transition-colors">Q4 Product Sprint Review</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Product &amp; Engineering</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed border border-primary-fixed-dim font-label-sm text-label-sm text-on-primary-fixed-variant">Shared</span>
+</div>
+<div class="flex items-center gap-4 flex-wrap font-body-sm text-body-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+                    Today, 1:30 PM
+                  </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+                    5 action items
+                  </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/40 border border-secondary/20 font-label-sm text-label-sm text-on-secondary-container">
+<span class="material-symbols-outlined text-[13px]">verified_user</span>
+                    Audio deleted at 2:14 PM
+                  </span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant group-hover:text-primary-container transition-colors shrink-0 self-end sm:self-center">
+<span class="font-label-md text-label-md">Open workspace</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Meeting Card 2 -->
+<a class="group block bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:border-primary-container transition-all" href="#workspace-2">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+<div class="space-y-2">
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary-container transition-colors">Acme Corp Q1 Client Budget Call</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Finance &amp; Client</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Draft</span>
+</div>
+<div class="flex items-center gap-4 flex-wrap font-body-sm text-body-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+                    Today, 10:15 AM
+                  </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+                    3 action items
+                  </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/40 border border-secondary/20 font-label-sm text-label-sm text-on-secondary-container">
+<span class="material-symbols-outlined text-[13px]">verified_user</span>
+                    Audio deleted at 11:08 AM
+                  </span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant group-hover:text-primary-container transition-colors shrink-0 self-end sm:self-center">
+<span class="font-label-md text-label-md">Open workspace</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Meeting Card 3 -->
+<a class="group block bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:border-primary-container transition-all" href="#workspace-3">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+<div class="space-y-2">
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary-container transition-colors">APAC Warehouse Operations Handoff</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Operations</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Draft</span>
+</div>
+<div class="flex items-center gap-4 flex-wrap font-body-sm text-body-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+                    Yesterday, 8:00 AM
+                  </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+                    7 action items
+                  </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/40 border border-secondary/20 font-label-sm text-label-sm text-on-secondary-container">
+<span class="material-symbols-outlined text-[13px]">verified_user</span>
+                    Audio deleted at 8:42 AM
+                  </span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant group-hover:text-primary-container transition-colors shrink-0 self-end sm:self-center">
+<span class="font-label-md text-label-md">Open workspace</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface border-t border-outline-variant w-full mt-auto">
+<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        © 2025 Zoom Note Taker. End-to-end encrypted &amp; SOC 2 Type II compliant.
+      </p>
+<nav class="flex items-center gap-6 flex-wrap">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" href="#privacy">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" href="#security">Security</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" href="#terms">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" href="#contact">Contact</a>
+</nav>
+</div>
+</footer>
+<script>
+    const form = document.getElementById('quick-join-form');
+    const input = document.getElementById('zoom-link-input');
+    const failBtn = document.getElementById('simulate-fail-btn');
+    const banner = document.getElementById('join-status-banner');
+    const bannerIcon = document.getElementById('join-status-icon');
+    const bannerText = document.getElementById('join-status-text');
+    const dismissBtn = document.getElementById('dismiss-status-btn');
+
+    function showBanner(type, message) {
+      banner.classList.remove('hidden', 'bg-secondary-container/30', 'border-secondary/30', 'text-on-secondary-container', 'bg-error-container', 'border-error/30', 'text-on-error-container');
+      if (type === 'success') {
+        banner.classList.add('bg-secondary-container/30', 'border-secondary/30', 'text-on-secondary-container');
+        bannerIcon.textContent = 'check_circle';
+      } else {
+        banner.classList.add('bg-error-container', 'border-error/30', 'text-on-error-container');
+        bannerIcon.textContent = 'error';
+      }
+      bannerText.textContent = message;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = input.value.trim() || '842-9104-3318';
+      showBanner('success', `Dispatching Zoom Note Taker bot to "${val}". Waiting for host admission...`);
+    });
+
+    failBtn.addEventListener('click', () => {
+      showBanner('error', 'Simulated Failed Join: Host waiting room timed out or meeting passcode is required.');
+    });
+
+    dismissBtn.addEventListener('click', () => {
+      banner.classList.add('hidden');
+    });
+  </script>
+</body></html>

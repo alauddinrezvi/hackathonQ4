@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Active Meeting &amp; Join Workspace — Zoom Note Taker</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed": "#2f1500",
+            "surface-tint": "#4d44e3",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#283044",
+            "inverse-primary": "#c3c0ff",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#ffd2b1",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#005137",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-primary": "#ffffff",
+            "surface-container-highest": "#dae2fd",
+            "outline-variant": "#c7c4d8",
+            "surface-bright": "#faf8ff",
+            "on-background": "#131b2e",
+            "primary": "#3525cd",
+            "on-error": "#ffffff",
+            "tertiary-container": "#934e00",
+            "tertiary-fixed": "#ffdcc3",
+            "inverse-on-surface": "#eef0ff",
+            "surface-variant": "#dae2fd",
+            "secondary-container": "#82f5c1",
+            "secondary-fixed": "#85f8c4",
+            "surface-container-low": "#f2f3ff",
+            "background": "#faf8ff",
+            "on-secondary-fixed": "#002114",
+            "surface-container-high": "#e2e7ff",
+            "surface-dim": "#d2d9f4",
+            "on-surface-variant": "#464555",
+            "on-primary-container": "#dad7ff",
+            "on-surface": "#131b2e",
+            "primary-container": "#4f46e5",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "surface-container": "#eaedff",
+            "secondary": "#006c4a",
+            "secondary-fixed-dim": "#68dba9",
+            "surface": "#faf8ff",
+            "outline": "#777587",
+            "tertiary": "#703a00",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#00714e",
+            "on-primary-fixed": "#0f0069"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+    .recording-active .wave-bar {
+      animation: wavePulse 1.1s ease-in-out infinite;
+    }
+    .recording-active .wave-bar:nth-child(2n) { animation-delay: 0.15s; }
+    .recording-active .wave-bar:nth-child(3n) { animation-delay: 0.3s; }
+    .recording-active .wave-bar:nth-child(4n) { animation-delay: 0.45s; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<header class="w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-30">
+<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 text-title-lg font-title-lg text-on-surface dark:text-inverse-on-surface font-bold tracking-tight" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+</span>
+<span>Zoom Note Taker</span>
+</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Features</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Security</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Pricing</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors px-3 py-2 rounded-lg active:scale-[0.98] transition-all duration-150" href="#">Sign In</a>
+<a class="text-label-lg font-label-lg bg-primary-container text-on-primary px-4 py-2 rounded-lg hover:bg-primary transition-colors active:scale-[0.98] transition-all duration-150" href="#">Try Demo Host</a>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-6 py-8 space-y-6">
+<!-- Top Breadcrumb & Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div class="space-y-2">
+<a class="inline-flex items-center gap-1.5 text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span>← Back to Dashboard</span>
+</a>
+<h1 class="font-headline-md text-headline-md text-on-surface">
+          Q4 Product Sprint Review · Product &amp; Engineering
+        </h1>
+</div>
+<div class="flex items-center gap-2 self-start sm:self-auto">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-label-md font-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">lock</span>
+<span>End-to-End Encrypted</span>
+</span>
+</div>
+</div>
+<!-- Prominent Live Bot Presence Bar -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<!-- 4-Step Horizontal Status Indicator -->
+<div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Step 1: Joining (Done) -->
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant/60">
+<div class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Step 1</p>
+<p class="font-label-lg text-label-lg text-on-surface truncate">Joining</p>
+</div>
+</div>
+<!-- Step 2: Joined as Visible Participant (Active Indigo) -->
+<div class="flex items-center gap-3 p-3 rounded-lg bg-primary-fixed/60 border border-primary-container/40">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0 relative">
+<span class="w-2.5 h-2.5 rounded-full bg-on-primary animate-pulse"></span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-primary">Active Now</p>
+<p class="font-label-lg text-label-lg text-on-primary-fixed truncate" title="Joined as Visible Participant ('Note Taker')">Joined as Visible Participant ('Note Taker')</p>
+</div>
+</div>
+<!-- Step 3: Listening (Upcoming/Pending) -->
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<div class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="font-label-md text-label-md">3</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Step 3</p>
+<p class="font-label-lg text-label-lg text-on-surface-variant truncate" title="Listening (No Interruptions)">Listening (No Interruptions)</p>
+</div>
+</div>
+<!-- Step 4: Ended (Upcoming/Pending) -->
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<div class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="font-label-md text-label-md">4</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Step 4</p>
+<p class="font-label-lg text-label-lg text-on-surface-variant truncate">Ended</p>
+</div>
+</div>
+</div>
+<!-- Right Action: Remove Note Taker -->
+<div class="flex flex-col items-start lg:items-end gap-1.5 shrink-0 border-t lg:border-t-0 lg:border-l border-outline-variant pt-4 lg:pt-0 lg:pl-6">
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-error text-on-error font-label-lg text-label-lg hover:bg-on-error-container transition-colors active:scale-[0.98] transition-all duration-150 w-full lg:w-auto" id="remove-bot-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">person_remove</span>
+<span>Remove Note Taker</span>
+</button>
+<p class="font-body-sm text-body-sm text-on-surface-variant lg:text-right max-w-[260px]">
+            Stops listening, wipes audio, drafts notes from captured content.
+          </p>
+</div>
+</div>
+</section>
+<!-- Non-Blocking Warning Alert Banner + Simulate Failed Join Toggle -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Diagnostics:</span>
+<button aria-checked="true" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low transition-colors" id="simulate-failed-toggle" role="switch" type="button">
+<span class="w-2 h-2 rounded-full bg-tertiary" id="simulate-dot"></span>
+<span>Simulate Failed Join</span>
+</button>
+</div>
+</div>
+<div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-tertiary-fixed/50 border border-tertiary-fixed-dim text-on-tertiary-fixed-variant" id="warning-banner">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-tertiary shrink-0 mt-0.5">warning</span>
+<p class="font-body-md text-body-md text-on-tertiary-fixed">
+            Could not join — your meeting continues uninterrupted. Room appears locked or Meeting ID is invalid. You can retry or capture audio/transcript below.
+          </p>
+</div>
+<button aria-label="Dismiss warning" class="p-1 rounded-lg text-on-tertiary-fixed-variant hover:bg-tertiary-fixed transition-colors shrink-0" id="dismiss-warning-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Main Capture Card with 3 Clean Tabs -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<!-- Tab Navigation -->
+<div class="border-b border-outline-variant px-6 pt-4 flex items-center gap-6 overflow-x-auto" role="tablist">
+<button aria-selected="true" class="tab-btn pb-3.5 border-b-2 border-primary-container text-primary font-label-lg text-label-lg whitespace-nowrap transition-colors" data-tab="tab-audio" role="tab" type="button">
+          Live Audio / Upload
+        </button>
+<button aria-selected="false" class="tab-btn pb-3.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors" data-tab="tab-transcript" role="tab" type="button">
+          Paste Transcript / .vtt
+        </button>
+<button aria-selected="false" class="tab-btn pb-3.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors" data-tab="tab-samples" role="tab" type="button">
+          One-Click Sample Meetings
+        </button>
+</div>
+<!-- Tab Panels -->
+<div class="p-6">
+<!-- Tab 1: Live Audio / Upload -->
+<div class="tab-panel space-y-6" id="tab-audio">
+<!-- Browser Microphone / Tab Audio Recorder -->
+<div class="p-6 rounded-xl bg-surface-container-low border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">mic</span>
+<h2 class="font-title-md text-title-md text-on-surface">Browser &amp; Tab Audio Recorder</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Capture microphone or browser tab audio directly if the bot cannot enter a locked room.
+              </p>
+</div>
+<!-- Waveform + Timer + Controls -->
+<div class="flex flex-wrap items-center gap-5">
+<div class="flex items-center gap-1 h-8 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant" id="waveform">
+<span class="wave-bar w-1 h-4 bg-primary-container rounded-full"></span>
+<span class="wave-bar w-1 h-6 bg-primary-container rounded-full"></span>
+<span class="wave-bar w-1 h-3 bg-primary-container rounded-full"></span>
+<span class="wave-bar w-1 h-7 bg-primary-container rounded-full"></span>
+<span class="wave-bar w-1 h-5 bg-primary-container rounded-full"></span>
+<span class="wave-bar w-1 h-4 bg-primary-container rounded-full"></span>
+<span class="wave-bar w-1 h-6 bg-primary-container rounded-full"></span>
+<span class="wave-bar w-1 h-3 bg-primary-container rounded-full"></span>
+<span class="wave-bar w-1 h-5 bg-primary-container rounded-full"></span>
+<span class="wave-bar w-1 h-4 bg-primary-container rounded-full"></span>
+</div>
+<span class="font-title-md text-title-md text-on-surface tabular-nums min-w-[52px]" id="record-timer">00:00</span>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors active:scale-[0.98] transition-all duration-150" id="record-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" id="record-icon">fiber_manual_record</span>
+<span id="record-label">Record</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low disabled:opacity-50 disabled:cursor-not-allowed transition-colors" disabled="" id="pause-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">pause</span>
+<span>Pause</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Drag-and-Drop File Upload Zone -->
+<label class="block border-2 border-dashed border-outline-variant hover:border-primary-container rounded-xl p-8 text-center cursor-pointer bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors" for="audio-upload">
+<input accept=".mp3,.wav,.m4a,.webm" class="sr-only" id="audio-upload" type="file"/>
+<div class="w-11 h-11 rounded-full bg-surface-container-low text-primary mx-auto flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[24px]">cloud_upload</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface mb-1">
+              Drop an audio file here, or <span class="text-primary underline underline-offset-2">browse</span>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Supports .mp3, .wav, .m4a, .webm
+            </p>
+</label>
+<!-- Emerald Privacy Notice Pill/Banner -->
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container/40 border border-secondary-fixed-dim text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">verified_user</span>
+<p class="font-label-md text-label-md">
+              Processed strictly in memory. Audio is deleted immediately after drafting.
+            </p>
+</div>
+</div>
+<!-- Tab 2: Paste Transcript / .vtt -->
+<div class="tab-panel hidden space-y-5" id="tab-transcript">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Paste Meeting Transcript</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Paste raw speaker notes or upload a Zoom .vtt caption file.</p>
+</div>
+<label class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low cursor-pointer transition-colors self-start" for="vtt-upload">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+<span>Upload .vtt File</span>
+<input accept=".vtt,.txt" class="sr-only" id="vtt-upload" type="file"/>
+</label>
+</div>
+<textarea class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest p-4 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary-container focus:ring-1 focus:ring-primary-container" placeholder="WEBVTT
+
+00:00:04.120 --&gt; 00:00:09.450
+Elena (PM): Let's review the Q4 sprint velocity and remaining API blockers..." rows="7"></textarea>
+<div class="flex items-center justify-end">
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors active:scale-[0.98] transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>Draft Notes from Transcript</span>
+</button>
+</div>
+</div>
+<!-- Tab 3: One-Click Sample Meetings -->
+<div class="tab-panel hidden space-y-6" id="tab-samples">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">One-Click Sample Meetings</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select a realistic meeting scenario to test the AI summary and action-item extraction pipeline.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<button class="sample-card text-left p-5 rounded-xl border-2 border-primary-container bg-primary-fixed/30 transition-all" type="button">
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">32 mins · 5 speakers</span>
+<span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Product Sprint Review</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Engineering velocity, Q4 roadmap trade-offs, and QA sign-off dates.</p>
+</button>
+<button class="sample-card text-left p-5 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low transition-all" type="button">
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">24 mins · 3 speakers</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Client Budget Call</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Annual renewal scope, seat expansion pricing, and procurement timeline.</p>
+</button>
+<button class="sample-card text-left p-5 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low transition-all" type="button">
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">18 mins · 4 speakers</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Operations Handoff</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">On-call rotation updates, incident post-mortem, and SLA targets.</p>
+</button>
+</div>
+<div class="flex items-center justify-end">
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors active:scale-[0.98] transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>Run Real AI Pipeline</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-auto">
+<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+        © 2025 Zoom Note Taker. End-to-end encrypted &amp; SOC 2 Type II compliant.
+      </p>
+<nav class="flex flex-wrap items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Security</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Contact</a>
+</nav>
+</div>
+</footer>
+<script>
+    // Tab Switching
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-tab');
+        tabButtons.forEach(b => {
+          b.setAttribute('aria-selected', 'false');
+          b.classList.remove('border-primary-container', 'text-primary');
+          b.classList.add('border-transparent', 'text-on-surface-variant');
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.add('border-primary-container', 'text-primary');
+        btn.classList.remove('border-transparent', 'text-on-surface-variant');
+
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== targetId);
+        });
+      });
+    });
+
+    // Dismissible Warning Banner & Simulate Failed Join Toggle
+    const warningBanner = document.getElementById('warning-banner');
+    const dismissBtn = document.getElementById('dismiss-warning-btn');
+    const simulateToggle = document.getElementById('simulate-failed-toggle');
+    const simulateDot = document.getElementById('simulate-dot');
+    let isSimulating = true;
+
+    dismissBtn.addEventListener('click', () => {
+      warningBanner.classList.add('hidden');
+      isSimulating = false;
+      simulateToggle.setAttribute('aria-checked', 'false');
+      simulateDot.classList.replace('bg-tertiary', 'bg-outline-variant');
+    });
+
+    simulateToggle.addEventListener('click', () => {
+      isSimulating = !isSimulating;
+      simulateToggle.setAttribute('aria-checked', String(isSimulating));
+      warningBanner.classList.toggle('hidden', !isSimulating);
+      if (isSimulating) {
+        simulateDot.classList.replace('bg-outline-variant', 'bg-tertiary');
+      } else {
+        simulateDot.classList.replace('bg-tertiary', 'bg-outline-variant');
+      }
+    });
+
+    // Live Audio Recorder Timer & Waveform
+    const recordBtn = document.getElementById('record-btn');
+    const pauseBtn = document.getElementById('pause-btn');
+    const recordLabel = document.getElementById('record-label');
+    const recordIcon = document.getElementById('record-icon');
+    const timerEl = document.getElementById('record-timer');
+    const waveform = document.getElementById('waveform');
+
+    let recording = false;
+    let seconds = 0;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    recordBtn.addEventListener('click', () => {
+      recording = !recording;
+      if (recording) {
+        waveform.classList.add('recording-active');
+        recordLabel.textContent = 'Stop';
+        recordIcon.textContent = 'stop';
+        pauseBtn.disabled = false;
+        timerInterval = setInterval(() => {
+          seconds++;
+          timerEl.textContent = formatTime(seconds);
+        }, 1000);
+      } else {
+        waveform.classList.remove('recording-active');
+        recordLabel.textContent = 'Record';
+        recordIcon.textContent = 'fiber_manual_record';
+        pauseBtn.disabled = true;
+        clearInterval(timerInterval);
+      }
+    });
+
+    pauseBtn.addEventListener('click', () => {
+      if (!recording) return;
+      recording = false;
+      waveform.classList.remove('recording-active');
+      recordLabel.textContent = 'Resume';
+      recordIcon.textContent = 'fiber_manual_record';
+      clearInterval(timerInterval);
+    });
+  </script>
+</body></html>
